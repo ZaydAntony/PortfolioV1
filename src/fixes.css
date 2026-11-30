@@ -1,0 +1,48 @@
+/* ---------- smoothness ---------- */
+/* smooth scrolling made every route change crawl up the page (and the browser
+   also smooth-scrolls to the #about/#projects/#contact ids) */
+html{scroll-behavior:auto}
+
+.page.on{animation-duration:.2s}
+.hero .txt>*{animation-duration:.5s}
+.hero .txt>:nth-child(2){animation-delay:.05s}
+.hero .txt>:nth-child(3){animation-delay:.1s}
+.hero .txt>:nth-child(4){animation-delay:.15s}
+.hero .float{animation:fade .6s .1s both,bob 6s .8s ease-in-out infinite}
+.stack{animation:fade .5s .3s both}
+.stack li{backdrop-filter:none;background:rgba(250,245,234,.55)}
+
+.js .rv{
+  translate:0 16px;
+  transition:opacity .45s cubic-bezier(.2,.7,.2,1),translate .45s cubic-bezier(.2,.7,.2,1),transform .3s,border-color .25s,box-shadow .3s;
+  transition-delay:calc(var(--i,0)*45ms),calc(var(--i,0)*45ms),0s,0s,0s;
+}
+.js .rule.rv{transition:scale .6s cubic-bezier(.2,.7,.2,1) .05s}
+
+/* reveal state class is .shown (the old .in clashed with the layout rule .phead .in
+   and put 140px of padding on every heading/paragraph in the page headers) */
+.js .rv.shown{opacity:1;translate:0 0}
+.js .rule.rv.shown{scale:1 1}
+
+/* ---------- tighter spacing ---------- */
+body{line-height:1.5}
+h1,h2,h3,.hand,.gmsg{word-spacing:-.08em}
+section{padding:40px 0}
+h2{margin-bottom:0}
+.rule{margin:10px 0 18px}
+.aboutgrid{gap:28px}
+.aboutgrid p{margin:0 0 10px;max-width:52ch}
+.facts{gap:10px}
+.txt p{margin-bottom:20px}
+.cards{gap:16px}
+.card{padding:20px;gap:8px}
+footer{padding:44px 0 28px;margin-top:24px}
+
+@media(min-width:901px){
+  .phead{min-height:280px}
+  .phead .in{padding-top:120px;padding-bottom:48px}
+}
+@media(max-width:900px){
+  .phead,.phead .in{min-height:260px}
+  .phead .in{padding-top:104px;padding-bottom:44px}
+}

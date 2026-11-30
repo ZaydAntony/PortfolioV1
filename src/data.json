@@ -1,0 +1,115 @@
+[
+  {
+    "slug": "snappay",
+    "title": "SnapPay",
+    "subtitle": "M-Pesa checkout without the plumbing",
+    "description": "Payments infrastructure for developers: shareable checkout pages that trigger an M-Pesa STK push, with transaction tracking and a ready-to-use checkout you can drop into your product.",
+    "highlights": [
+      "Shareable checkout pages that trigger an STK push",
+      "Fixed-amount payment profiles with copy-link and embed code",
+      "Transaction tracking from one dashboard",
+      "Built on M-Pesa Daraja"
+    ],
+    "tags": [
+      "Payments",
+      "M-Pesa",
+      "Python"
+    ],
+    "images": [
+      "/projects/snappay-1.webp",
+      "/projects/snappay-2.webp",
+      "/projects/snappay-3.webp",
+      "/projects/snappay-4.webp"
+    ],
+    "liveUrl": "https://snappayz.onrender.com",
+    "repoUrl": "https://github.com/ZaydAntony/SnapPay",
+    "repoPrivate": false,
+    "featured": true,
+    "art": "pay"
+  },
+  {
+    "slug": "dev-pos",
+    "title": "Dev POS",
+    "subtitle": "multi-location point of sale",
+    "description": "A point-of-sale system for retail and wholesale shops: PIN sign-in, barcode search, till sessions, stock and sales reporting across several locations.",
+    "highlights": [
+      "PIN-pad sign-in for fast cashier login",
+      "Retail and wholesale pricing modes at the till",
+      "Multiple locations and tills, closing automatically at midnight",
+      "Admin dashboard with sales trends & analytics, stock tracking, invetory management and user management"
+    ],
+    "tags": [
+      "Retail",
+      "Inventory",
+      "Full-stack"
+    ],
+    "images": [
+      "/projects/dev-pos-1.webp",
+      "/projects/dev-pos-2.webp",
+      "/projects/dev-pos-3.webp",
+      "/projects/dev-pos-4.webp"
+    ],
+    "liveUrl": "",
+    "repoUrl": "",
+    "repoPrivate": true,
+    "featured": true,
+    "art": "pos"
+  },
+  {
+    "slug": "raggit",
+    "title": "Raggit",
+    "subtitle": "a playground for RAG",
+    "description": "A frontend for exploring and experimenting with retrieval-augmented generation: upload a PDF and ask questions answered straight from it. Built with my own styling.",
+    "highlights": [
+      "Upload a PDF and ask questions answered from its content",
+      "Conversation history and an uploaded-documents list",
+      "Uploaded files are deleted after 2 hours, or on demand with Delete session"
+    ],
+    "tags": [
+      "RAG",
+      "Frontend",
+      "AI"
+    ],
+    "images": [
+      "/projects/raggit-1.webp"
+    ],
+    "liveUrl": "https://raggit-1.onrender.com",
+    "repoUrl": "https://github.com/ZaydAntony/Raggit",
+    "repoPrivate": false,
+    "featured": true,
+    "art": "default"
+  },
+  {
+    "slug": "moh-docs-ai",
+    "title": "Terminal Based MOH Docs AI Assistant",
+    "subtitle": "RAG over health documents",
+    "description": "An AI assistant that showcases RAG using MOH SHA documents and the newborn mentorship manual.",
+    "highlights": [],
+    "tags": [
+      "RAG",
+      "AI assistant"
+    ],
+    "images": [],
+    "liveUrl": "",
+    "repoUrl": "https://github.com/ZaydAntony/MOH-Docs-AI-assistant",
+    "repoPrivate": false,
+    "featured": false,
+    "art": "default"
+  },
+  {
+    "slug": "tikiti",
+    "title": "Tikiti",
+    "subtitle": "ticketing system",
+    "description": "A clear role based help desk ticketing system project.",
+    "highlights": [],
+    "tags": [
+      "Ticketing"
+    ],
+    "images": [],
+    "liveUrl": "https://tikiti-coral.vercel.app/",
+    "repoUrl": "https://github.com/ZaydAntony/Tikiti-frontend",
+    "repoPrivate": false,
+    "featured": false,
+    "art": "ticket"
+  }
+]

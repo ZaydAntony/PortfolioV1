@@ -1,0 +1,53 @@
+/* ---------- screenshot carousel ---------- */
+.media{position:relative;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:var(--lav2);margin-bottom:6px}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .6s ease;user-select:none}
+.media img.on{opacity:1}
+.media .noimg{position:absolute;inset:0;display:grid;place-items:center;background:var(--lav2)}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(42,34,56,.3);cursor:pointer;transition:width .25s,background .25s}
+.dots button.on{width:20px;background:var(--deep2)}
+.car-btn{position:absolute;top:50%;translate:0 -50%;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(250,245,234,.88);color:var(--ink);font:600 1.6rem/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0 0 3px;opacity:0;transition:opacity .25s,background .2s}
+.media:hover .car-btn,.car-btn:focus-visible{opacity:1}
+.car-btn:hover{background:var(--lav2)}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
+@media(hover:none){.car-btn{opacity:1}}
+
+/* ---------- cards ---------- */
+.card{position:relative;cursor:pointer}
+.card .stretch{color:inherit;text-decoration:none}
+.card .stretch::after{content:'';position:absolute;inset:0;z-index:1}
+.card>h3.ctitle{position:static!important}
+.card .plinks a{position:relative;z-index:2}
+.card:has(.stretch:focus-visible){outline:2px solid var(--deep2);outline-offset:3px}
+.card .stretch:focus-visible{outline:none}
+.plinks{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.badge{font-size:.78rem;font-weight:600;color:var(--deep2);background:var(--lav2);padding:3px 10px;border-radius:99px}
+.plinks.big .go{font-size:1rem}
+.plinks.big .badge{font-size:.85rem}
+
+/* ---------- single project page ---------- */
+.phead.pdhead{min-height:0}
+.pdgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;padding-top:120px;padding-bottom:70px;position:relative;z-index:2}
+.pdtxt>*+*{margin-top:12px}
+.pdtxt .hand{display:block}
+.pdtxt h1{margin:0}
+.pdtxt .tags{margin-top:16px;padding-top:0}
+.back{display:inline-block;margin-bottom:16px;font-weight:600;font-size:.95rem;color:var(--deep2);text-decoration:none}
+.back:hover{text-decoration:underline}
+.pdcar .media{aspect-ratio:2/1;border-radius:18px;margin:0;border:1px solid rgba(42,34,56,.14);background:#fff;box-shadow:0 26px 50px -26px rgba(42,34,56,.55)}
+.pdcar .noimg svg{width:220px;height:auto}
+.pdfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+@media(max-width:900px){
+  .pdgrid{grid-template-columns:1fr;gap:28px;padding-top:104px;padding-bottom:44px}
+}
+
+/* ---------- nav logo ---------- */
+.logo .logomark{width:30px;height:30px;flex:none;display:block}
+.logo .ldot{transform-origin:49px 12px;animation:beat var(--beat) infinite}
+
+/* ---------- game play button ---------- */
+.gplay{position:absolute;right:24px;top:58px;z-index:2;font:600 .9rem var(--sans);background:var(--ink);color:var(--beige);border:0;border-radius:99px;padding:6px 16px;cursor:pointer;transition:transform .2s,background .2s}
+.gplay:hover{transform:translateY(-1px);background:var(--deep2)}
+.gplay:focus-visible{outline:2px solid var(--deep2);outline-offset:3px}
+.gstrip[data-state=run] .gplay{display:none}
+@media(max-width:900px){.gplay{right:16px;top:14px}}
