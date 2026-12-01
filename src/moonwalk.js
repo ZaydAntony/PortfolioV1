@@ -2,7 +2,9 @@ export function initMoonwalk(c, msg) {
  var x=c.getContext('2d'),raf=0,clip=null,edgeX=0,ro=null;
  var Wc=0,Hc=160,G=134,KEY='moonwalk-best',best=0;
  try{best=+localStorage.getItem(KEY)||0}catch(e){}
- var DEF='a tiny moonwalk game\nhit play · space or ↑ to jump · esc to quit';
+var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
+ var DEF=TOUCH?'a tiny moonwalk game\nhit play, then tap to jump':'a tiny moonwalk game\nhit play · space or ↑ to jump · esc to quit';
+ var HINT=TOUCH?'tap to jump':'space or ↑ jump · esc quit';
  var BUGS=[{t:'beetle',w:30,h:17},{t:'spider',w:30,h:21},{t:'worm',w:50,h:13}];
  var state,y,vy,dist,speed,obs,nextAt,sc,cyc=0,last=0,now=0;
  var INK='rgba(42,34,56,.88)',JAC='rgba(63,47,128,.92)',BUG='rgba(63,47,128,.72)';

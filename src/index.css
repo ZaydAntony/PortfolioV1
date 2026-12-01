@@ -154,4 +154,4 @@ footer .doodle.d2{animation-delay:.25s;color:var(--ink)}footer .doodle.d3{animat
  .phead,.phead .in{min-height:340px}.phead .in{padding-top:118px;padding-bottom:70px}
  nav ul{gap:14px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+

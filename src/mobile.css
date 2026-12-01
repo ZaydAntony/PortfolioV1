@@ -38,3 +38,10 @@
   .foot{flex-direction:column;align-items:center;text-align:center;gap:12px;padding-bottom:56px}
   .foot ul{flex-wrap:wrap;justify-content:center;gap:8px 20px}
 }
+
+/* Reduced-motion: calm things down instead of switching every animation off.
+   Slide-ins and hover lifts are removed; the slow decorative loops keep running. */
+@media(prefers-reduced-motion:reduce){
+  .js .rv{translate:0 0}
+  .btn:hover,.card:hover{transform:none}
+}
