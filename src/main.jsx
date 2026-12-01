@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import './fixes.css'
 import './projects.css'
+import './mobile.css'
 import App from './App.jsx'
 
 const root = document.getElementById('root')

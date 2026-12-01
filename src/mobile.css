@@ -1,0 +1,40 @@
+/* ---------- game: the hero's invisible text container used to sit on top of the
+   game and swallow taps/clicks. Let clicks pass through it. ---------- */
+.hero .in{pointer-events:none}
+.hero .txt{pointer-events:auto}
+
+/* ---------- hamburger (hidden on desktop) ---------- */
+.navtoggle{display:none}
+
+@media(max-width:900px){
+  /* nav: logo left, hamburger right, links in a dropdown card */
+  nav .wrap{padding-top:18px}
+  .navtoggle{display:grid;place-content:center;gap:5px;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:rgba(250,245,234,.55);cursor:pointer}
+  .navtoggle span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+  .navtoggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .navtoggle[aria-expanded=true] span:nth-child(2){opacity:0}
+  .navtoggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  nav #menu{position:absolute;top:calc(100% + 8px);right:24px;flex-direction:column;gap:2px;min-width:200px;padding:8px;background:var(--card);border:1px solid var(--beige2);border-radius:18px;box-shadow:0 18px 36px -18px rgba(42,34,56,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  nav #menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  nav #menu a{display:block;padding:12px 16px;border-radius:12px;font-size:1.05rem}
+  nav #menu a::after{display:none}
+  nav #menu a:hover,nav #menu a[aria-current=page]{background:var(--lav2);color:var(--ink)}
+
+  /* corner art no longer scribbles over the logo */
+  .hero .corner,.phead .corner{width:90px!important}
+
+  /* hero: stack text -> illustration -> game -> tech pills instead of overlapping */
+  .hero{min-height:0;display:flex;flex-direction:column;padding-bottom:22px}
+  .hero .in{min-height:0;display:flex;flex-direction:column}
+  .txt{position:relative;padding:104px 24px 0}
+  .float{position:relative;right:auto;left:auto;top:auto;margin:30px auto 0;translate:none;width:min(180px,46vw)}
+  .gstrip{position:relative;left:auto;right:auto;bottom:auto;margin-top:46px}
+  .stack{position:relative;left:auto;right:auto;bottom:auto;flex-wrap:wrap;margin:18px 0 0;padding:0 16px}
+
+  /* footer: one tidy centred column */
+  footer{padding:40px 0 26px}
+  footer .doodle{display:none}
+  footer .corner{width:84px!important;opacity:.6}
+  .foot{flex-direction:column;align-items:center;text-align:center;gap:12px;padding-bottom:56px}
+  .foot ul{flex-wrap:wrap;justify-content:center;gap:8px 20px}
+}
