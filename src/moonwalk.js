@@ -40,7 +40,7 @@ export function initMoonwalk(c, msg) {
   if(Wc){
    var gx=Math.round(Wc*.68),v=state==='run'?speed:state==='idle'?52:0;
    if(state==='run'){
-    sc=Math.floor(dist/12);speed=Math.min(430,180+sc*2.2);
+    sc=Math.floor(dist/12);speed=Math.min(350,180+sc*2.2);
     dist+=speed*dt;vy-=1900*dt;y+=vy*dt;if(y<=0){y=0;vy=0}
     nextAt-=speed*dt;if(nextAt<=0)spawn();
     obs.forEach(function(o){o.x+=speed*dt});obs=obs.filter(function(o){return o.x<Wc+60});
