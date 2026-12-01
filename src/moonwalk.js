@@ -2,11 +2,11 @@ export function initMoonwalk(c, msg) {
  var x=c.getContext('2d'),raf=0,clip=null,edgeX=0,ro=null;
  var Wc=0,Hc=160,G=134,KEY='moonwalk-best',best=0;
  try{best=+localStorage.getItem(KEY)||0}catch(e){}
-var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
+ var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
  var DEF=TOUCH?'a tiny moonwalk game\nhit play, then tap to jump':'a tiny moonwalk game\nhit play · space or ↑ to jump · esc to quit';
  var HINT=TOUCH?'tap to jump':'space or ↑ jump · esc quit';
  var BUGS=[{t:'beetle',w:30,h:17},{t:'spider',w:30,h:21},{t:'worm',w:50,h:13}];
- var state,y,vy,dist,speed,obs,nextAt,sc,cyc=0,last=0,now=0;
+ var state,y,vy,dist,speed,obs,nextAt,sc,cyc=0,last=0,now=0,dip=0;
  var INK='rgba(42,34,56,.88)',JAC='rgba(63,47,128,.92)',BUG='rgba(63,47,128,.72)';
  function size(){var d=Math.min(2,devicePixelRatio||1);Wc=c.clientWidth;c.width=Wc*d;c.height=Hc*d;x.setTransform(d,0,0,d,0,0);measure()}
  // The track and bugs only exist on the beige side of the lavender/beige curve in the
@@ -27,8 +27,8 @@ var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matche
    if((a[1]-G)*(b[1]-G)<=0&&a[1]!==b[1]){edgeX=a[0]+(b[0]-a[0])*(G-a[1])/(b[1]-a[1]);break}
   }
  }
- function say(){c.parentNode.dataset.state=state;msg.textContent=state==='run'?'score '+sc+' · best '+best+'\nspace or ↑ jump · esc quit':state==='over'?'a bug got you · score '+sc+'\nhit play to go again':DEF}
- function reset(){y=0;vy=0;dist=0;sc=0;speed=230;obs=[];nextAt=320;state='idle';say()}
+ function say(){c.parentNode.dataset.state=state;msg.textContent=state==='run'?'score '+sc+' · best '+best+'\n'+HINT:state==='over'?'a bug got you · score '+sc+'\nhit play to go again':DEF}
+ function reset(){y=0;vy=0;dist=0;sc=0;speed=180;obs=[];nextAt=320;state='idle';say()}
  function start(){reset();state='run';say()}
  function over(){state='over';if(sc>best){best=sc;try{localStorage.setItem(KEY,best)}catch(e){}}say()}
  function jump(){if(state==='run'&&y===0)vy=500}
@@ -40,27 +40,30 @@ var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matche
   if(Wc){
    var gx=Math.round(Wc*.68),v=state==='run'?speed:state==='idle'?52:0;
    if(state==='run'){
-    sc=Math.floor(dist/12);speed=Math.min(430,230+sc*2.2);
+    sc=Math.floor(dist/12);speed=Math.min(430,180+sc*2.2);
     dist+=speed*dt;vy-=1900*dt;y+=vy*dt;if(y<=0){y=0;vy=0}
     nextAt-=speed*dt;if(nextAt<=0)spawn();
     obs.forEach(function(o){o.x+=speed*dt});obs=obs.filter(function(o){return o.x<Wc+60});
     obs.forEach(function(o){if(o.x<gx+7&&o.x+o.w>gx-8&&y<o.h*.8)over()});
     if(state==='run'&&sc%5===0)say();
    }else if(state==='idle'){dist+=v*dt}
-   cyc+=dt*v/36;
+   cyc+=dt*v/28;
    draw(gx);
   }
   raf=requestAnimationFrame(loop);
  }
  function ease(t){return t*t*(3-2*t)}
+ // Moonwalk gait. One foot rides the ground on the ball of the foot (heel up, moves with the
+ // track so it never slips); the other glides back FLAT along the floor, nothing swings through
+ // the air. Twice a cycle the heels trade: the glide heel pops up, the raised heel drops.
  function foot(k){
-  var u=(cyc+k*.5)%1,f,l,h;
-  if(u<.5){f=-9+18*(u/.5);l=0;h=0}
-  else{var t=(u-.5)/.5;f=9-18*ease(t);l=Math.sin(Math.PI*t)*2.5;h=5*Math.sin(Math.PI*t)}
-  return {f:f,l:l,h:h}
+  var u=(cyc+k*.5)%1,A=7,H=5,f,h,t;
+  if(u<.5){t=u/.5;f=-A+2*A*t;h=H*ease(Math.min(1,u/.07))}
+  else{t=(u-.5)/.5;f=A-2*A*(.6*t+.4*ease(t));h=H*(1-ease(Math.min(1,(u-.5)/.07)))}
+  return {f:f,l:0,h:h,glide:u>=.5}
  }
  function leg(k,air){
-  var p=air?{f:k?-7:6,l:k?5:2,h:k?4:1}:foot(k),A={x:p.f,y:-(p.l+4+p.h*.8)},H={x:0,y:-22};
+  var p=air?{f:k?-7:6,l:k?5:2,h:k?4:1}:foot(k),A={x:p.f,y:-(p.l+4+p.h*.8)},H={x:0,y:-22+dip};
   var dx=A.x-H.x,dy=A.y-H.y,d=Math.hypot(dx,dy),L=11.2,hh=Math.sqrt(Math.max(0,L*L-d*d/4)),nx=-dy/d,ny=dx/d;
   if(nx<0){nx=-nx;ny=-ny}
   var K={x:(H.x+A.x)/2+nx*hh,y:(H.y+A.y)/2+ny*hh},sx=(A.x-K.x),sy=(A.y-K.y),sl=Math.hypot(sx,sy)||1,C={x:A.x-sx/sl*4,y:A.y-sy/sl*4};
@@ -105,15 +108,18 @@ var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matche
   obs.forEach(bug);
   x.restore();
   x.fillStyle='rgba(42,34,56,'+(.16*(1-Math.min(y,70)/100))+')';x.beginPath();x.ellipse(gx,G+3,13*(1-y/200),2.6,0,0,7);x.fill();
-  var air=y>0,pose=state==='idle'&&(Math.floor(now/2600)%2===1);
-  x.save();x.translate(gx,G-y);x.rotate(-.09);
-  arm(-5+Math.sin(cyc*6.283)*-3,-29,-8+Math.sin(cyc*6.283)*-6,-23,false);
+  var air=y>0;
+  dip=air?0:1.4*Math.pow(Math.abs(Math.cos(6.283*cyc)),10);
+  var pose=state==='idle'&&(Math.floor(now/2600)%2===1);
+  x.save();x.translate(gx,G-y);x.rotate(-.09+.02*Math.sin(12.566*cyc));
+  x.save();x.translate(0,dip);arm(-5+Math.sin(cyc*6.283)*-1.5,-29,-8+Math.sin(cyc*6.283)*-3,-23,false);x.restore();
   leg(1,air);leg(0,air);
+  x.save();x.translate(0,dip);
   x.fillStyle=JAC;x.beginPath();x.roundRect(-6.5,-39,13,18,4);x.fill();
   x.fillStyle='rgba(250,245,234,.9)';x.beginPath();x.moveTo(-1,-39);x.lineTo(3.6,-39);x.lineTo(1.4,-31);x.closePath();x.fill();
   x.fillStyle='rgba(217,204,246,.55)';x.beginPath();x.moveTo(-3,-39);x.lineTo(-1,-39);x.lineTo(1.4,-30);x.lineTo(-1.5,-32);x.closePath();x.fill();
   x.fillStyle='#17111f';x.fillRect(-6.5,-23.4,13,2.2);x.fillStyle='#c39a5a';x.fillRect(.2,-23.6,3,2.6);
-  if(air)arm(7,-42,9,-50,true);else if(pose)arm(8,-38,7.5,-47,true);else arm(5+Math.sin(cyc*6.283)*3,-30,8+Math.sin(cyc*6.283)*6,-23,true);
+  if(air)arm(7,-42,9,-50,true);else if(pose)arm(8,-38,7.5,-47,true);else arm(5+Math.sin(cyc*6.283)*1.5,-30,8+Math.sin(cyc*6.283)*3,-23,true);
   x.fillStyle='#17111f';x.beginPath();x.arc(-3.4,-43,5,0,7);x.fill();
   x.fillStyle='#b98f72';x.beginPath();x.ellipse(1.6,-43.6,4.6,5.3,0,0,7);x.fill();
   x.beginPath();x.moveTo(5.6,-44.6);x.lineTo(8,-42.8);x.lineTo(5.6,-42);x.fill();
@@ -121,6 +127,7 @@ var TOUCH=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matche
   x.beginPath();x.roundRect(-4.5,-55.5,11,8,[3,3,0,0]);x.fill();
   x.fillStyle='rgba(183,163,238,.95)';x.fillRect(-4.5,-50.6,11,1.9);
   x.fillStyle='#17111f';x.beginPath();x.roundRect(-9.5,-49,21,2.6,1.3);x.fill();
+  x.restore();
   x.restore();
  }
  function onKey(e){
